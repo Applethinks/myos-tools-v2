@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d0b">
+<title>Free HTML Formatter & Indenter Online | MYOS Tools</title>
+<meta name="description" content="Indent and format basic HTML markup online for easier reading. Free, private, no account.">
+<meta property="og:title" content="Free HTML Formatter & Indenter Online | MYOS Tools">
+<meta property="og:description" content="Indent and format basic HTML markup online for easier reading. Free, private, no account.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/tool.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../" aria-label="MYOS Tools home">MYOS<span>.</span>Tools</a>
+  <nav class="top-links"><a href="../">All tools</a><a href="https://applethinks.github.io/MYOS/">MYOS Studio ↗</a></nav>
+</header>
+<main>
+  <div class="workspace-top">
+    <a class="back-button" href="../">← All tools</a>
+    <span class="workspace-category">DEVELOPER TOOLS</span>
+  </div>
+  <h1>HTML Formatter</h1>
+  <p class="workspace-description">Add readable indentation to basic HTML markup.</p>
+  <div class="workspace-panel" id="workspacePanel">
+    <label class="field-label" for="htmlInput">HTML input</label><textarea class="area" id="htmlInput" placeholder="<div><h1>Hello</h1><p>Welcome</p></div>"></textarea>
+    <div class="tool-row"><button class="action" id="formatHtml">Format HTML</button><button class="action secondary" id="copyHtml">Copy result</button></div>
+    <p class="message" id="htmlMessage">Basic indentation formatter. It does not replace a full HTML parser.</p>
+    <div class="field-group" style="margin-top:14px"><label class="field-label" for="htmlOutput">Formatted HTML</label><textarea class="area" id="htmlOutput" readonly></textarea></div>
+  </div>
+  <p class="about-note">Free, no account, no ads. Everything runs in your browser on your device.</p>
+</main>
+<footer>
+  <span>© <span id="year"></span> MYOS Tools · Make Your Own Site</span>
+  <span><a href="../">Home</a> · <a href="https://applethinks.github.io/MYOS/privacy.html">Privacy</a> · <a href="mailto:myos.webdev@gmail.com">Contact</a></span>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/tool.js"></script>
+<script>
+function bindTool(tool) {
+  if (tool === "html") {
+    $("formatHtml").addEventListener("click", () => {
+      const source = $("htmlInput").value.trim();
+      if (!source) { setMessage("htmlMessage", "Enter some HTML first.", "error"); return; }
+      const tokens = source.replace(/>\s*</g, ">\n<").split("\n");
+      let depth = 0;
+      const voidTags = /^(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)$/i;
+      const result = tokens.map(token => {
+        const line = token.trim();
+        if (!line) return "";
+        if (/^<\/[^>]+>/.test(line)) depth = Math.max(0, depth - 1);
+        const formatted = "  ".repeat(depth) + line;
+        const opening = line.match(/^<([a-zA-Z][\w:-]*)\b[^>]*>$/);
+        if (opening && !/^<!/.test(line) && !voidTags.test(opening[1]) && !/\/>$/.test(line) && !/^<\//.test(line)) depth++;
+        return formatted;
+      }).join("\n");
+      $("htmlOutput").value = result;
+      setMessage("htmlMessage", "Formatting complete. Review the result before using it.", "success");
+    });
+    $("copyHtml").addEventListener("click", () => copyValue($("htmlOutput").value));
+  }
+}
+bindTool("html");
+</script>
+</body>
+</html>
