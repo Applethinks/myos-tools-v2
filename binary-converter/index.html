@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d0b">
+<title>Free Binary to Decimal Converter Online | MYOS Tools</title>
+<meta name="description" content="Convert binary to decimal and decimal to binary online. Handles large numbers. Free and private.">
+<meta property="og:title" content="Free Binary to Decimal Converter Online | MYOS Tools">
+<meta property="og:description" content="Convert binary to decimal and decimal to binary online. Handles large numbers. Free and private.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/tool.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../" aria-label="MYOS Tools home">MYOS<span>.</span>Tools</a>
+  <nav class="top-links"><a href="../">All tools</a><a href="https://applethinks.github.io/MYOS/">MYOS Studio ↗</a></nav>
+</header>
+<main>
+  <div class="workspace-top">
+    <a class="back-button" href="../">← All tools</a>
+    <span class="workspace-category">CONVERTERS</span>
+  </div>
+  <h1>Binary Converter</h1>
+  <p class="workspace-description">Convert binary numbers to decimal and back.</p>
+  <div class="workspace-panel" id="workspacePanel">
+    <div class="field-group"><label class="field-label" for="binaryInput">Enter a number</label><input class="field" id="binaryInput" inputmode="numeric" placeholder="Example: 1010"></div>
+    <div class="tool-row"><button class="action" id="toDecimal">Binary → Decimal</button><button class="action secondary" id="toBinary">Decimal → Binary</button></div>
+    <p class="message" id="binaryMessage"></p><div class="field-group" style="margin-top:12px"><label class="field-label" for="binaryOutput">Result</label><input class="field" id="binaryOutput" readonly></div>
+  </div>
+  <p class="about-note">Free, no account, no ads. Everything runs in your browser on your device.</p>
+</main>
+<footer>
+  <span>© <span id="year"></span> MYOS Tools · Make Your Own Site</span>
+  <span><a href="../">Home</a> · <a href="https://applethinks.github.io/MYOS/privacy.html">Privacy</a> · <a href="mailto:myos.webdev@gmail.com">Contact</a></span>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/tool.js"></script>
+<script>
+function bindTool(tool) {
+  if (tool === "binary") {
+    $("toDecimal").addEventListener("click", () => {
+      const value = $("binaryInput").value.trim();
+      if (!/^[01]+$/.test(value)) { setMessage("binaryMessage", "Enter binary digits only (0 and 1).", "error"); return; }
+      $("binaryOutput").value = BigInt("0b" + value).toString(10);
+      setMessage("binaryMessage", "Converted successfully.", "success");
+    });
+    $("toBinary").addEventListener("click", () => {
+      const value = $("binaryInput").value.trim();
+      if (!/^\d+$/.test(value)) { setMessage("binaryMessage", "Enter a whole decimal number (0 or higher).", "error"); return; }
+      $("binaryOutput").value = BigInt(value).toString(2);
+      setMessage("binaryMessage", "Converted successfully.", "success");
+    });
+  }
+}
+bindTool("binary");
+</script>
+</body>
+</html>
