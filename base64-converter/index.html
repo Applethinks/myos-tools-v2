@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d0b">
+<title>Free Base64 Encoder & Decoder Online | MYOS Tools</title>
+<meta name="description" content="Encode text to Base64 or decode Base64 to text online, with full Unicode support. Runs in your browser.">
+<meta property="og:title" content="Free Base64 Encoder & Decoder Online | MYOS Tools">
+<meta property="og:description" content="Encode text to Base64 or decode Base64 to text online, with full Unicode support. Runs in your browser.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/tool.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../" aria-label="MYOS Tools home">MYOS<span>.</span>Tools</a>
+  <nav class="top-links"><a href="../">All tools</a><a href="https://applethinks.github.io/MYOS/">MYOS Studio ↗</a></nav>
+</header>
+<main>
+  <div class="workspace-top">
+    <a class="back-button" href="../">← All tools</a>
+    <span class="workspace-category">CONVERTERS</span>
+  </div>
+  <h1>Base64 Converter</h1>
+  <p class="workspace-description">Encode plain text or decode Base64 strings.</p>
+  <div class="workspace-panel" id="workspacePanel">
+    <div class="field-group"><label class="field-label" for="baseInput">Input text or Base64</label><textarea class="area" id="baseInput" placeholder="Enter text to encode, or Base64 to decode..."></textarea></div>
+    <div class="tool-row"><button class="action" id="encodeBase">Encode</button><button class="action secondary" id="decodeBase">Decode</button><button class="action secondary" id="copyBase">Copy result</button></div>
+    <p class="message" id="baseMessage"></p><div class="field-group" style="margin-top:12px"><label class="field-label" for="baseOutput">Result</label><textarea class="area" id="baseOutput" readonly></textarea></div>
+  </div>
+  <p class="about-note">Free, no account, no ads. Everything runs in your browser on your device.</p>
+</main>
+<footer>
+  <span>© <span id="year"></span> MYOS Tools · Make Your Own Site</span>
+  <span><a href="../">Home</a> · <a href="https://applethinks.github.io/MYOS/privacy.html">Privacy</a> · <a href="mailto:myos.webdev@gmail.com">Contact</a></span>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/tool.js"></script>
+<script>
+function bindTool(tool) {
+  if (tool === "base64") {
+    $("encodeBase").addEventListener("click", () => {
+      try {
+        const bytes = new TextEncoder().encode($("baseInput").value);
+        let binary = ""; bytes.forEach(byte => binary += String.fromCharCode(byte));
+        $("baseOutput").value = btoa(binary);
+        setMessage("baseMessage", "Encoded successfully.", "success");
+      } catch { setMessage("baseMessage", "Could not encode this input.", "error"); }
+    });
+    $("decodeBase").addEventListener("click", () => {
+      try {
+        const binary = atob($("baseInput").value.trim());
+        const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+        $("baseOutput").value = new TextDecoder("utf-8", {fatal:true}).decode(bytes);
+        setMessage("baseMessage", "Decoded successfully.", "success");
+      } catch { setMessage("baseMessage", "Invalid Base64 input or unsupported text.", "error"); }
+    });
+    $("copyBase").addEventListener("click", () => copyValue($("baseOutput").value));
+  }
+}
+bindTool("base64");
+</script>
+</body>
+</html>
